@@ -15,12 +15,6 @@ const blacklistedHeaders = [
   'cdn-loop',
   'x-amzn-trace-id',
   'cf-ipcountry',
-  'x-forwarded-for',
-  'x-forwarded-host',
-  'x-forwarded-proto',
-  'forwarded',
-  'x-real-ip',
-  'content-length',
   ...Object.keys(headerMap),
 ];
 
@@ -40,12 +34,16 @@ export function getProxyHeaders(headers: Headers): Headers {
   // default user agent
   output.set(
     'User-Agent',
-    'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:93.0) Gecko/20100101 Firefox/93.0',
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
   );
 
   Object.entries(headerMap).forEach((entry) => {
     copyHeader(headers, output, entry[0], entry[1]);
   });
+
+  // Explicitly copy Referer and Origin if present
+  copyHeader(headers, output, 'Referer', 'Referer');
+  copyHeader(headers, output, 'Origin', 'Origin');
 
   return output;
 }

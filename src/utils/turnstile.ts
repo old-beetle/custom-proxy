@@ -10,7 +10,7 @@ const jwtPrefix = 'jwt|';
 const turnstilePrefix = 'turnstile|';
 
 export function isTurnstileEnabled() {
-  return !!turnstileSecret && !!jwtSecret;
+  return false; // Temporarily disabled for debugging
 }
 
 export async function makeToken(ip: string) {

@@ -205,7 +205,7 @@ async function proxyM3U8(event: any) {
     
     if (!response.ok) {
       const errorText = await response.text().catch(() => '');
-      console.error(`Failed to fetch M3U8: ${response.status} ${response.statusText} for URL: ${url}`);
+      console.error(`Failed to fetch M3U8: Upstream Status ${response.status} ${response.statusText} for URL: ${url}`);
       console.error(`Response body: ${errorText}`);
       throw new Error(`Failed to fetch M3U8: ${response.status} ${response.statusText}`);
     }
